@@ -1,0 +1,16 @@
+{
+  "name": "drive-vault",
+  "version": "1.1.0",
+  "description": "Browse shared Google Drive links as a visual 3D model library, download on demand",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "pdfjs-dist": "^3.11.174",
+    "sharp": "^0.33.5"
+  }
+}

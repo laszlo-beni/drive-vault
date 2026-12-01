@@ -1,0 +1,19 @@
+services:
+  drive-vault:
+    image: drive-vault:latest
+    container_name: drive-vault
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - OAUTH_REDIRECT=${OAUTH_REDIRECT:-http://localhost:8090/api/auth/callback}
+      - LOCAL_ROOTS=/library
+    volumes:
+      - /opt/stacks/drive-vault/data:/data
+      - /opt/stacks/drive-vault/public:/app/public:ro
+      # Your download-only purchases — point the left side at wherever they live.
+      # Read-only so the app can never modify or delete your files.
+      - /path/to/your/local/models:/library:ro
